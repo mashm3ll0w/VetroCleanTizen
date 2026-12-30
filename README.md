@@ -105,7 +105,7 @@ Vetro needs root for the launcher, privacy switches and remapper. You can instal
 
 - **1. Apps2Samsung (the fastest).** Vetro is in the catalog of [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), the one-click installer for Samsung TVs by [PatrickSt1991](https://github.com/PatrickSt1991). It handles the certificate, the signing and the install for you. Thanks, Patrick!
 - **2. With a coding agent.** Let an AI coding agent with a terminal (for example Codex or Gemini CLI) follow the guide for you. Not Claude: its cybersecurity safeguards stop it on the root steps.
-- **3. Manual.** Tizen Studio, your own Samsung certificate, build, sign and install, step by step.
+- **3. Manual.** Tizen Studio, your own Samsung certificate, build, sign and install, step by step. See also [HUMAN_INSTRUCTIONS.md](HUMAN_INSTRUCTIONS.md), a worked-example checklist you follow by hand.
 
 Whichever way you choose, finish with the same two steps: **open Vetro once** on the TV, then set **Host PC IP** to `127.0.0.1` in Developer Mode and restart the TV. Then open the dashboard from a phone or computer on the same network, at the address the Vetro app shows on the TV (port 8099 by default). [Full guide for all three ways →](app/docs/INSTALLATION.md)
 
@@ -114,6 +114,18 @@ Whichever way you choose, finish with the same two steps: **open Vetro once** on
 The Tizen 6–9 root path comes from [Chris Ritsen's Samsung TV root research](https://github.com/chris-ritsen/samsung-tv-root) and works through TV-local SDB, so no computer needs to stay connected. The Tizen 10 `vddebugmenu` backend follows the public minimal reproducer and test protocol from [geckods/samsung-tizen-root](https://github.com/geckods/samsung-tizen-root), discussed in [#221](https://github.com/andrearicci93/vetro/issues/221). Startup time varies by TV; wait for the status shown in the Vetro app. This is experimental software: privileged changes can disrupt TV features, so read what a switch does before turning it on.
 
 **Pairing is automatic by default:** once the Vetro app on the TV has been seen, every browser or script pairs once with a 6-digit code shown on the TV; until then (and on a TV whose app is never recognised) the dashboard is open and says so. **Require pairing** (Developer settings → Pairing) lets you force it on or off ([sign-in](app/docs/SIGN-IN.md)). Traffic is plain HTTP, so keep the TV on a trusted LAN and never expose it to the Internet. [Integration details](rooting/README.md) · [Validation record](app/docs/RELEASE-AUDIT.md)
+
+## Works with CleanTizen
+
+Vetro is built to work in tandem with [CleanTizen](https://github.com/mashm3ll0w/CleanTizen), a quiet custom home screen for Samsung Tizen TVs (app list, a photo and a clock, wallpapers and a remote-friendly layout). CleanTizen draws the home screen; Vetro provides the root, the privacy switches, the remapper and the binding that puts CleanTizen on the Home key.
+
+Set it up in this order:
+
+1. **Install CleanTizen first.** Build and sign it for your own TV following [its guide](https://github.com/mashm3ll0w/CleanTizen), and confirm it opens on the TV.
+2. **Then install Vetro** (this project, *VetroCleanTizen*). See [Install](#install).
+3. **Bind the Home key to CleanTizen.** In Vetro's dashboard, open **Vetro UI → Launcher → Custom launcher**, choose CleanTizen and confirm. The remote's **Home** button now opens CleanTizen instead of Samsung Home, every time. If the custom launcher ever stops, the Home key falls back to Samsung Home by itself.
+
+**Tested on a Samsung QA65Q60DAUXKE (Tizen 9.0):** CleanTizen installed, Vetro installed with the root agent connected (uid 0), and the Custom launcher binding opens CleanTizen on the Home key — working without a hitch.
 
 ## Report a problem
 
